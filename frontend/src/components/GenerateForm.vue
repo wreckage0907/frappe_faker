@@ -216,8 +216,8 @@ watch(skipDoctypes, (newSkip) => {
 });
 
 function clampCount() {
-	let n = parseInt(countStr.value, 10);
-	if (isNaN(n) || n < 1) n = 1;
+	let n = Number.parseInt(countStr.value, 10);
+	if (Number.isNaN(n) || n < 1) n = 1;
 	if (n > 500) n = 500;
 	countStr.value = String(n);
 }
@@ -226,7 +226,7 @@ function handleGenerate() {
 	clampCount();
 	emit("submit", {
 		doctype: doctype.value,
-		count: parseInt(countStr.value, 10),
+		count: Number.parseInt(countStr.value, 10),
 		resolveDeps: resolveDeps.value,
 		fastInsert: fastInsert.value,
 		customInstructions: customInstructions.value.trim() || null,

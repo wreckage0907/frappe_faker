@@ -12,13 +12,13 @@ def get_context():
 	if not has_app_permission():
 		frappe.throw(_("You do not have permission to access Frappe Faker"), frappe.PermissionError)
 
-	frappe.db.commit()
 	context = frappe._dict()
 	context.boot = get_boot()
 	return context
 
 
-@frappe.whitelist(methods=["POST"], allow_guest=True)
+# Allow pre-login boot requests only when the site enables developer mode.
+@frappe.whitelist(methods=["POST"], allow_guest=True)  # nosemgrep: guest-whitelisted-method
 def get_context_for_dev():
 	if not frappe.conf.developer_mode:
 		frappe.throw(_("This method is only meant for developer mode"))

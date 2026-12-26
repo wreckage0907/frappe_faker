@@ -17,7 +17,7 @@ def _require_system_manager() -> None:
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def enqueue_generation(
 	doctype: str,
 	count: int | None = None,
@@ -124,7 +124,7 @@ def get_dependency_tree(doctype: str, skip: str | list | None = None) -> dict[st
 	return resolve_dependencies(doctype, skip=set(_parse_list(skip)))
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def generate_sync(
 	doctype: str,
 	count: int | None = None,
@@ -162,7 +162,7 @@ def generate_sync(
 	)
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def rollback_batch(batch_name: str) -> dict[str, Any]:
 	"""
 	Delete all records created in a Faker Batch and mark it as rolled back.

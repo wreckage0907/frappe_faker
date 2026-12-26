@@ -9,6 +9,7 @@ Use this skill when you need realistic, linked Frappe/ERPNext test records for a
 
 ## Prerequisites
 
+- Replace `test_site` in the examples with a dedicated `test_*` site. Generation commits during a run. Cleanup removes tracked records and can leave behind side effects from controller hooks.
 - The Frappe Faker app must be installed on the site
 - Faker Settings must have a configured AI provider (check `/app/faker-settings`)
 - The RQ background worker is **not** needed — CLI runs synchronously in the terminal
@@ -18,7 +19,7 @@ Use this skill when you need realistic, linked Frappe/ERPNext test records for a
 ### 1. Inspect dependencies first
 
 ```bash
-bench --site <site> faker plan --doctype "<DocType>"
+bench --site test_site faker plan --doctype "<DocType>"
 ```
 
 This shows the full dependency tree without generating anything. Look for:
@@ -41,7 +42,7 @@ Salary Slip  [Target]
 ### 2. Generate records
 
 ```bash
-bench --site <site> faker generate \
+bench --site test_site faker generate \
   --doctype "<DocType>" \
   --count <N> \
   --instructions "<free-text requirements>"
@@ -55,7 +56,7 @@ Options:
 
 Example:
 ```bash
-bench --site demo.localhost faker generate \
+bench --site test_site faker generate \
   --doctype "Salary Slip" --count 3 \
   --instructions "Employees are software engineers in Bangalore, monthly salary 80k-120k INR, use existing company"
 ```
@@ -79,13 +80,13 @@ Use the generated records for whatever testing or API calls you need.
 ### 4. Clean up
 
 ```bash
-bench --site <site> faker cleanup --batch <batch_id>
+bench --site test_site faker cleanup --batch <batch_id>
 ```
 
 This deletes all records from the batch in reverse dependency order (FK-safe). Use the batch ID printed by `faker generate`.
 
 ```bash
-bench --site demo.localhost faker cleanup --batch abc123def456
+bench --site test_site faker cleanup --batch abc123def456
 # → Deleted 12 record(s). Status: Rolled Back
 ```
 

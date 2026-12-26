@@ -7,9 +7,10 @@
     "dev": "vite",
     "build": "vite build --base=/assets/frappe_faker/frontend/ && yarn copy-html-entry",
     "preview": "vite preview",
-    "lint": "biome check --write .",
-    "test": "vitest",
+    "lint": "biome lint .",
+    "test": "vitest run",
     "test:run": "vitest run",
+    "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "copy-html-entry": "cp ../frappe_faker/public/frontend/index.html ../frappe_faker/www/faker.html"
   },

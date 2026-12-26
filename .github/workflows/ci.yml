@@ -107,6 +107,12 @@ jobs:
           done
           exit $missing
 
+      - name: Lint and test frontend
+        working-directory: /home/runner/frappe-bench/apps/frappe_faker/frontend
+        run: |
+          yarn lint
+          yarn test:run
+
       - name: Run Tests
         working-directory: /home/runner/frappe-bench
         run: |

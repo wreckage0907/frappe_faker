@@ -35,7 +35,7 @@ export function useGeneration() {
 				resolve_deps: resolveDeps,
 				fast_insert: fastInsert,
 				custom_instructions: customInstructions || null,
-				skip: skipDoctypes && skipDoctypes.length ? JSON.stringify(skipDoctypes) : null,
+				skip: skipDoctypes?.length ? JSON.stringify(skipDoctypes) : null,
 			});
 			jobId.value = resp.job_id;
 			startPolling();

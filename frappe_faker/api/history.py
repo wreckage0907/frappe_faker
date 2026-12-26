@@ -17,7 +17,7 @@ def _require_system_manager() -> None:
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def add_run(
 	target_doctype: str,
 	count_requested: int,
@@ -109,7 +109,7 @@ def get_runs(limit: int = _MAX_RUNS) -> list:
 	return rows
 
 
-@frappe.whitelist()
+@frappe.whitelist(methods=["POST"])
 def clear_runs() -> dict:
 	"""Delete all Faker Run records owned by the current user."""
 	_require_system_manager()

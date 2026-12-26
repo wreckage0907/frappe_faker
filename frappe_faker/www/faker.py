@@ -1,5 +1,6 @@
 import frappe
 from frappe import _
+from frappe.rate_limiter import rate_limit
 from frappe.translate import get_messages_for_boot, get_translated_doctypes
 from frappe.utils import get_system_timezone
 
@@ -19,6 +20,7 @@ def get_context():
 
 # Allow pre-login boot requests only when the site enables developer mode.
 @frappe.whitelist(methods=["POST"], allow_guest=True)  # nosemgrep: guest-whitelisted-method
+@rate_limit(limit=60, seconds=60)
 def get_context_for_dev():
 	if not frappe.conf.developer_mode:
 		frappe.throw(_("This method is only meant for developer mode"))
